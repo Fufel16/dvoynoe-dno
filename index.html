@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>База знаний музея «Двойное Дно»</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- VK Bridge -->
+  <script src="https://unpkg.com/@vkontakte/vk-bridge/dist/browser.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Книга знаний<br>«Двойное Дно»</h1>
+    <p>База для экскурсоводов и сотрудников • «Доверяй, но проверяй»</p>
+  </header>
+
+  <div class="controls">
+    <input type="text" id="search" placeholder="Поиск по слову, имени, теме..." autocomplete="off">
+    <div class="filters" id="filters">
+      <button class="filter-btn active" data-category="all">Все</button>
+      <button class="filter-btn" data-category="Вариант сценария экскурсии в 1 зале">Экскурсия</button>
+      <button class="filter-btn" data-category="О деньгах">Деньги</button>
+      <button class="filter-btn" data-category="О людях">Люди</button>
+      <button class="filter-btn" data-category="Термины и определения">Термины</button>
+    </div>
+  </div>
+
+  <main>
+    <div class="stats" id="stats"></div>
+    <div class="cards" id="cards"></div>
+  </main>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modal">
+    <div class="modal">
+      <div class="modal-header">
+        <button class="close-btn" id="closeModal">&times;</button>
+        <h2 id="modalTitle"></h2>
+        <div class="cat" id="modalCategory"></div>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <footer>
+    База знаний музея «Двойное Дно».<br>
+    Для обновления замените файл <code>knowledge.json</code> и перезалейте приложение.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
